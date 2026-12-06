@@ -446,11 +446,49 @@
       word-break: break-all;
       white-space: pre-wrap;
     }
+    #checkModal {
+      padding: 0;
+      background: var(--bg-void);
+    }
+    #checkModal .modal-box {
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      max-height: 100dvh;
+      border-radius: 0;
+      border: none;
+      background: var(--bg-void);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #checkModal .modal-head {
+      padding: 12px 14px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border-main);
+      flex-shrink: 0;
+    }
+    #checkModal .modal-body {
+      flex: 1;
+      min-height: 0;
+      padding: 12px 14px;
+      gap: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #checkModal .modal-foot {
+      padding: 11px 14px max(14px, env(safe-area-inset-bottom));
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border-main);
+      flex-shrink: 0;
+    }
     .check-list-box {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-height: 60dvh;
+      flex: 1;
+      min-height: 0;
       overflow-y: auto;
     }
     .check-item {
@@ -482,37 +520,138 @@
       color: var(--text-sec);
       line-height: 1.25;
     }
+    #simModal {
+      padding: 0;
+      background: var(--bg-void);
+    }
+    #simModal .modal-box {
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      max-height: 100dvh;
+      border-radius: 0;
+      border: none;
+      background: var(--bg-void);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #simModal .modal-head {
+      padding: 10px 14px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border-main);
+      flex-shrink: 0;
+    }
+    #simModal .modal-body {
+      flex: 1;
+      min-height: 0;
+      padding: 9px 12px;
+      gap: 7px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #simModal .modal-foot {
+      padding: 9px 14px max(12px, env(safe-area-inset-bottom));
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border-main);
+      flex-shrink: 0;
+    }
+    .sim-section {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .sim-sec-title {
+      font-size: 7px;
+      font-weight: 900;
+      letter-spacing: 0.07em;
+      color: var(--col-gold);
+      padding-left: 2px;
+    }
+    .sim-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .sim-test-btn {
+      height: 32px;
+      padding: 0 3px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 7.4px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.1;
+      transition: transform 0.1s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .sim-test-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+    .sim-test-btn.is-blue {
+      background: rgba(74, 163, 223, 0.16);
+      border-color: var(--col-azzurro);
+      color: var(--col-azzurro);
+    }
+    .sim-test-btn.is-gold {
+      background: rgba(224, 179, 84, 0.16);
+      border-color: var(--col-gold);
+      color: var(--col-gold);
+    }
+    .sim-test-btn.is-green {
+      background: rgba(69, 179, 124, 0.16);
+      border-color: var(--col-verde);
+      color: var(--col-verde);
+    }
+    .sim-test-btn.is-purple {
+      background: rgba(168, 85, 247, 0.16);
+      border-color: #a855f7;
+      color: #c084fc;
+    }
+    .sim-test-btn.is-red {
+      background: rgba(217, 74, 74, 0.16);
+      border-color: var(--col-rosso);
+      color: #fca5a5;
+    }
     .sim-controls {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 7px;
+      gap: 6px;
+      flex-shrink: 0;
     }
     .sim-field {
-      background: var(--bg-void);
+      background: var(--bg-panel);
       border: 1px solid var(--border-main);
       border-radius: 6px;
-      padding: 6px 8px;
+      padding: 4px 7px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
     .sim-lbl {
-      font-size: 7.4px;
+      font-size: 7px;
       font-weight: 800;
       letter-spacing: 0.06em;
       color: var(--text-sec);
     }
     .sim-select {
       width: 100%;
-      height: 30px;
+      height: 26px;
       border-radius: 5px;
       border: 1px solid var(--border-strong);
       background: var(--bg-card);
       color: var(--text-main);
       font-family: var(--font-sans);
-      font-size: 8.5px;
+      font-size: 8px;
       font-weight: 900;
-      padding: 0 6px;
+      padding: 0 5px;
       outline: none;
     }
     .sim-run-row {
@@ -521,15 +660,16 @@
       gap: 7px;
     }
     .sim-banner {
-      background: var(--bg-void);
+      background: var(--bg-panel);
       border: 1px solid var(--border-strong);
       border-left: 3px solid #14b8a6;
       border-radius: 6px;
-      padding: 8px 10px;
+      padding: 6px 8px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
       text-align: center;
+      flex-shrink: 0;
     }
     .sim-banner.ok {
       border-left-color: var(--col-win);
@@ -539,52 +679,63 @@
       background: rgba(217, 74, 74, 0.14);
     }
     .sim-banner-main {
-      font-size: 9px;
+      font-size: 8.4px;
       font-weight: 900;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: #2dd4bf;
-      line-height: 1.3;
+      line-height: 1.25;
     }
     .sim-banner.ok .sim-banner-main { color: var(--col-win); }
     .sim-banner.err .sim-banner-main { color: #fca5a5; }
     .sim-banner-sub {
-      font-size: 7.5px;
+      font-size: 7px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: var(--text-sec);
-      line-height: 1.35;
+      line-height: 1.25;
     }
     .sim-stats-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      flex-shrink: 0;
     }
     .sim-stat-box {
-      background: var(--bg-void);
+      background: var(--bg-panel);
       border: 1px solid var(--border-main);
       border-radius: 6px;
-      padding: 6px 8px;
+      padding: 5px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
       text-align: center;
+      min-width: 0;
     }
     .sim-stat-k {
-      font-size: 7px;
+      font-size: 6.4px;
       font-weight: 800;
       color: var(--text-sec);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
     .sim-stat-v {
-      font-size: 12px;
+      font-size: 10.5px;
       font-weight: 900;
       color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
     .sim-err-list {
       display: flex;
       flex-direction: column;
       gap: 4px;
-      max-height: 120px;
+      flex: 1;
+      min-height: 0;
       overflow-y: auto;
     }
     .sim-err-item {
@@ -3754,8 +3905,7 @@
       </div>
     </div>
     <div class="victory-actions">
-      <button id="victoryNewClimbBtn" class="home-btn start full" type="button">NUOVA SCALATA (50°)</button>
-      <button id="victoryLadderBtn" class="home-btn" type="button">SCALATA</button>
+      <button id="victoryLadderBtn" class="home-btn start" type="button">SCALATA</button>
       <button id="victoryHomeBtn" class="home-btn" type="button">HOME</button>
     </div>
   </section>
@@ -3939,7 +4089,6 @@
     <div class="modal-box">
       <div class="modal-head">
         <h2 id="simTitle" class="modal-title">SIMULA · STRESS TEST IA</h2>
-        <button class="sm-btn" data-close="simModal" type="button">CHIUDI</button>
       </div>
       <div class="modal-body">
         <div class="sim-controls">
@@ -3964,9 +4113,37 @@
             </select>
           </div>
         </div>
-        <div class="sim-run-row">
-          <button id="simRun100Btn" class="act-btn primary" type="button">TEST 100 PARTITE</button>
-          <button id="simRun500Btn" class="act-btn gold" type="button">TEST 500 PARTITE</button>
+        <div class="sim-section">
+          <div class="sim-sec-title">A · BENCHMARK VOLUME (SELEZIONE IA)</div>
+          <div class="sim-grid-3">
+            <button id="simRun100Btn" class="sim-test-btn is-blue" type="button">100 PARTITE</button>
+            <button id="simRun500Btn" class="sim-test-btn is-gold" type="button">500 PARTITE</button>
+            <button id="simRun1000Btn" class="sim-test-btn is-green" type="button">1.000 PARTITE</button>
+          </div>
+        </div>
+        <div class="sim-section">
+          <div class="sim-sec-title">B · EQUILIBRIO FASCIA IA (200 PARTITE)</div>
+          <div class="sim-grid-3">
+            <button id="simTier1v1Btn" class="sim-test-btn is-blue" type="button">IA 1 VS IA 1</button>
+            <button id="simTier4v4Btn" class="sim-test-btn is-gold" type="button">IA 4 VS IA 4</button>
+            <button id="simTier4v1Btn" class="sim-test-btn is-green" type="button">IA 4 VS IA 1</button>
+          </div>
+        </div>
+        <div class="sim-section">
+          <div class="sim-sec-title">C · CASI LIMITE &amp; INVARIANTI (200 PARTITE)</div>
+          <div class="sim-grid-3">
+            <button id="simEdgeBernardBtn" class="sim-test-btn is-purple" type="button">REGOLA BERNARD</button>
+            <button id="simEdgeShieldBtn" class="sim-test-btn is-purple" type="button">SCUDI AZZURRI</button>
+            <button id="simEdgeSwapBtn" class="sim-test-btn is-purple" type="button">SCAMBI LIMITE</button>
+          </div>
+        </div>
+        <div class="sim-section">
+          <div class="sim-sec-title">D · POTERI DEI COLORI (200 PARTITE)</div>
+          <div class="sim-grid-3">
+            <button id="simColorRedBtn" class="sim-test-btn is-red" type="button">ROSSO RIBALTA</button>
+            <button id="simColorGreenBtn" class="sim-test-btn is-green" type="button">VERDE SPEGNE</button>
+            <button id="simColorYellowBtn" class="sim-test-btn is-gold" type="button">GIALLO BONUS</button>
+          </div>
         </div>
         <div id="simBanner" class="sim-banner">
           <div id="simBannerMain" class="sim-banner-main">PRONTO PER LO STRESS TEST</div>
@@ -3982,8 +4159,16 @@
             <span id="simWin2Val" class="sim-stat-v" style="color:var(--col-gold);">0</span>
           </div>
           <div class="sim-stat-box">
+            <span class="sim-stat-k">TURNI / MEDIA</span>
+            <span id="simTurnsVal" class="sim-stat-v">0</span>
+          </div>
+          <div class="sim-stat-box">
             <span class="sim-stat-k">SCAMBI TOTALI</span>
             <span id="simSwapsVal" class="sim-stat-v">0</span>
+          </div>
+          <div class="sim-stat-box">
+            <span class="sim-stat-k">PIATTO MAX</span>
+            <span id="simMaxPotVal" class="sim-stat-v" style="color:var(--col-gold);">1 PT</span>
           </div>
           <div class="sim-stat-box">
             <span class="sim-stat-k">TEMPO ESECUZIONE</span>
@@ -4003,7 +4188,6 @@
     <div class="modal-box">
       <div class="modal-head">
         <h2 id="checkTitle" class="modal-title">CHECK INTEGRITÀ DATI</h2>
-        <button class="sm-btn" data-close="checkModal" type="button">CHIUDI</button>
       </div>
       <div class="modal-body">
         <div id="checkSummary" class="rules-block" style="border-left:3px solid var(--col-verde);">
@@ -4099,8 +4283,8 @@
             <button id="imgPreviewVictoryBtn" class="img-quad-btn q-blue" type="button">ANTEPRIMA 1ª VITTORIA</button>
             <button id="imgQrBtn" class="img-quad-btn q-red" type="button">LINK E QR CODE</button>
             <button id="imgStars4Btn" class="img-quad-btn q-green" type="button">4 STELLE</button>
-            <button id="imgPreviewVictory5Btn" class="img-quad-btn q-purple" type="button">ANTEPRIMA 5ª VITTORIA</button>
             <button id="imgInfoBtn" class="img-quad-btn q-gray" type="button">INFO</button>
+            <button id="imgPreviewVictory5Btn" class="img-quad-btn q-purple" type="button">ANTEPRIMA 5ª VITTORIA</button>
           </div>
           <input id="imgSingleInput" class="hidden-input" type="file" accept="image/png,image/jpeg,image/webp">
           <input id="imgGalleryInput" class="hidden-input" type="file" accept="image/png,image/jpeg,image/webp" multiple="">
@@ -4448,6 +4632,7 @@
           } catch (e) {}
         }
         return {
+          getCtxState() { return ctx ? ctx.state : "absent"; },
           isEnabled() { return enabled; },
           setEnabled(val) {
             enabled = Boolean(val);
@@ -5284,6 +5469,9 @@
         return {
           getTracks() { return TRACKS; },
           getConfig() { return { ...cfg, isPlaying, currentPhrase }; },
+          getCtxState() {
+            return ctx ? ctx.state : "absent";
+          },
           isAudioRunning() {
             return Boolean(ctx && ctx.state === "running");
           },
@@ -6534,9 +6722,239 @@
           });
           if (!idbSupported) overallOk = false;
 
+          // 9. Integrità Mazzo e Carte (pHand, pDeck, pPlayed / eHand, eDeck, ePlayed)
+          let deckOk = true;
+          let deckDesc = "";
+          if (!matchInitialized) {
+            const baseVals = CARDS.map((c) => c.val);
+            const baseUnique = baseVals.length === 13 && new Set(baseVals).size === 13;
+            deckOk = baseUnique;
+            deckDesc = baseUnique
+              ? "NESSUNA PARTITA IN CORSO · MAZZO BASE INTEGRO (13 CARTE UNICHE 0–12)."
+              : "ANOMALIA NEL MAZZO BASE (" + baseVals.length + " CARTE).";
+          } else {
+            const deckErrs = [];
+            const pExp = isNoPlayerBernardMatch() ? 12 : 13;
+            const pTableExtra = (state.pTableVal !== null && state.phase !== "GAME_OVER" && !state.pPlayed.includes(state.pTableVal)) ? [state.pTableVal] : [];
+            const pAll = [...state.pHand, ...state.pDeck, ...state.pPlayed, ...pTableExtra];
+            if (pAll.length !== new Set(pAll).size) deckErrs.push("DUPLICATI IN MANO/MAZZO/GIOCATE TUO");
+            if (pAll.length > pExp) deckErrs.push("TOTALE TUO SUPERIORE (" + pAll.length + "/" + pExp + ")");
+            if (pExp === 12 && pAll.includes(12)) deckErrs.push("BERNARD PRESENTE NONOSTANTE ESCLUSIONE");
+
+            const eTableExtra = (state.eTableVal !== null && state.phase !== "GAME_OVER" && !state.ePlayed.includes(state.eTableVal)) ? [state.eTableVal] : [];
+            const eAll = [...state.eHand, ...state.eDeck, ...state.ePlayed, ...eTableExtra];
+            const eExp = (state.activeBoss && typeof state.activeBoss.enemyBernardChance === "number" && !eAll.includes(12)) ? 12 : 13;
+            if (eAll.length !== new Set(eAll).size) deckErrs.push("DUPLICATI IN MANO/MAZZO/GIOCATE NEMICO");
+            if (eAll.length > eExp) deckErrs.push("TOTALE NEMICO SUPERIORE (" + eAll.length + "/" + eExp + ")");
+
+            deckOk = deckErrs.length === 0;
+            deckDesc = deckOk
+              ? ("TU: " + pAll.length + "/" + pExp + " CARTE UNICHE · NEMICO: " + eAll.length + "/" + eExp + " CARTE UNICHE · 0 DUPLICATI.")
+              : deckErrs.join(" · ") + ".";
+          }
+          results.push({
+            name: "INTEGRITÀ MAZZO E CARTE",
+            ok: deckOk,
+            desc: deckDesc
+          });
+          if (!deckOk) overallOk = false;
+
+          // 10. Dati Importati (IMPORTA) & Sanificazione Limiti
+          const impAudit = getLastImportAudit();
+          const liveFixes = [];
+          if (!Number.isInteger(uRank) || uRank < 1 || uRank > 50) liveFixes.push("UNLOCKED_RANK");
+          if (!Number.isInteger(cRank) || cRank < 1 || cRank > 50) liveFixes.push("CURRENT_RANK");
+          if (!Number.isInteger(stars) || stars < 0 || stars > 5) liveFixes.push("STELLE");
+          if (plat < 0) liveFixes.push("PLATINO");
+          if (dailyW < 0) liveFixes.push("DAILY");
+          if (mBest < 0 || ![1, 2, 3, 4].includes(mAi)) liveFixes.push("MEMORY");
+          if (!rkValid) liveFixes.push("LEGHE");
+          if (!achValid) liveFixes.push("OBIETTIVI");
+          const impOk = liveFixes.length === 0;
+          let impDesc = "";
+          if (!impOk) {
+            impDesc = "VALORI FUORI LIMITE RILEVATI: " + liveFixes.join(", ") + ".";
+          } else if (impAudit && impAudit.imported) {
+            impDesc = impAudit.fixes.length > 0
+              ? ("IMPORT " + impAudit.time + " · SANIFICATO (" + impAudit.fixes.length + " CORREZIONI): " + impAudit.fixes.slice(0, 4).join(" · ") + (impAudit.fixes.length > 4 ? " …" : "") + ".")
+              : ("IMPORT " + impAudit.time + " · TUTTI I DATI JSON VALIDI, 0 CORREZIONI APPLICATE.");
+          } else {
+            impDesc = "NESSUN IMPORT JSON RECENTE · TUTTI I LIMITI CORRENTI SONO VALIDI.";
+          }
+          results.push({
+            name: "DATI IMPORTATI (IMPORTA)",
+            ok: impOk,
+            desc: impDesc
+          });
+          if (!impOk) overallOk = false;
+
+          // 11. Stato Audio in Tempo Reale
+          const hasAudioApi = Boolean(window.AudioContext || window.webkitAudioContext);
+          const mCtx = MUSIC.getCtxState();
+          const sCtx = AUDIO.getCtxState();
+          const mCfg = MUSIC.getConfig();
+          const audioOn = AUDIO.isEnabled();
+          const sfxOn = AUDIO.isSfxEnabled();
+          const visState = String(document.visibilityState || "unknown").toUpperCase();
+          const fmtCtx = (st) => st === "running" ? "ATTIVO" : (st === "suspended" ? "SOSPESO" : (st === "closed" ? "CHIUSO" : "ASSENTE"));
+          const musicStuckSuspended = audioOn && !mCfg.muted && mCfg.isPlaying && visState === "VISIBLE" && (mCtx === "suspended" || mCtx === "closed");
+          const audioOk = hasAudioApi && !musicStuckSuspended;
+          const audioDesc = !hasAudioApi
+            ? "WEB AUDIO API NON SUPPORTATA DAL BROWSER."
+            : ("CTX MUSICA: " + fmtCtx(mCtx) + " · CTX SFX: " + fmtCtx(sCtx) + " · MUTO: " + (mCfg.muted ? "ON" : "OFF") + " · EFFETTI: " + (sfxOn ? "ON" : "OFF") + " · AUDIO: " + (audioOn ? "ON" : "OFF") + " · PAGINA: " + visState + ".");
+          results.push({
+            name: "STATO AUDIO IN TEMPO REALE",
+            ok: audioOk,
+            desc: audioDesc
+          });
+          if (!audioOk) overallOk = false;
+
+          // 12. Integrità Asset & Risorse Grafiche
+          const imgSt = IMAGES.getAuditStats();
+          const activeCov = (pr.activeCover === "stars4") ? "STARS4.PNG" : "COVER.PNG";
+          const coverValid = pr.activeCover === "cover" || pr.activeCover === "stars4" || !pr.activeCover;
+          const sizeOk = imgSt.approxMb < 24.5;
+          const assetsOk = imgSt.invalidCount === 0 && coverValid && sizeOk;
+          const assetsDesc = assetsOk
+            ? ("RISORSE SALVATE: " + imgSt.coreSaved + "/" + imgSt.coreTotal + " · GALLERIA: " + imgSt.galleryCount + " · PESO: " + imgSt.approxMb.toFixed(2) + " MB · COPERTINA: " + activeCov + ".")
+            : ((imgSt.invalidCount > 0 ? (imgSt.invalidCount + " ASSET CORROTTI · ") : "") + (!sizeOk ? ("PESO ECCESSIVO (" + imgSt.approxMb.toFixed(2) + " MB) · ") : "") + (!coverValid ? "COPERTINA NON VALIDA." : "VERIFICA RISORSE GRAFICHE."));
+          results.push({
+            name: "ASSET E RISORSE GRAFICHE",
+            ok: assetsOk,
+            desc: assetsDesc
+          });
+          if (!assetsOk) overallOk = false;
+
           return { overallOk, results };
         }
-        return { runFullCheck };
+        const IMPORT_AUDIT_KEY = "lumenar_last_import_audit_v1";
+        let lastImportAudit = null;
+        try {
+          const rawImp = SAFE_LS.get(IMPORT_AUDIT_KEY);
+          if (rawImp) lastImportAudit = JSON.parse(rawImp);
+        } catch (e) {}
+        function getLastImportAudit() {
+          return lastImportAudit;
+        }
+        function sanitizeImportPayload(raw) {
+          const fixes = [];
+          const clean = {};
+          const clampInt = (val, min, max, fallback, label) => {
+            const num = Number(val);
+            if (!Number.isFinite(num)) {
+              if (val !== undefined) fixes.push(label + " NON NUMERICO → " + fallback);
+              return fallback;
+            }
+            const floored = Math.floor(num);
+            const clamped = Math.min(max, Math.max(min, floored));
+            if (clamped !== num) fixes.push(label + " " + num + " → " + clamped);
+            return clamped;
+          };
+          if (raw.progress && typeof raw.progress === "object") {
+            const p = { ...makeDefaultProgress(), ...raw.progress };
+            p.unlockedRank = clampInt(p.unlockedRank, 1, 50, 50, "GRADO SBLOCCATO");
+            p.currentRank = clampInt(p.currentRank, p.unlockedRank, 50, p.unlockedRank, "GRADO ATTUALE");
+            p.stars = clampInt(p.stars, 0, 5, 0, "STELLE");
+            p.wins = clampInt(p.wins, 0, 999999, 0, "VITTORIE");
+            p.losses = clampInt(p.losses, 0, 999999, 0, "SCONFITTE");
+            p.survivalBest = clampInt(p.survivalBest, 0, 99999, 0, "RECORD SOPRAVVIVENZA");
+            p.champion = Boolean(p.champion);
+            p.runCompleted = Boolean(p.runCompleted);
+            p.rankedPlayed = Boolean(p.rankedPlayed);
+            if (p.activeCover !== "cover" && p.activeCover !== "stars4") {
+              fixes.push("COPERTINA → COVER");
+              p.activeCover = "cover";
+            }
+            const rawDef = Array.isArray(raw.progress.defeated) ? raw.progress.defeated : [];
+            const cleanDef = Array.from(new Set(rawDef.map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 50)));
+            if (cleanDef.length !== rawDef.length) fixes.push("SCONFITTI SANIFICATI");
+            p.defeated = cleanDef;
+            const rawMis = Array.isArray(raw.progress.missionsCompleted) ? raw.progress.missionsCompleted : [];
+            const cleanMis = Array.from(new Set(rawMis.map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 8)));
+            if (cleanMis.length !== rawMis.length) fixes.push("MISSIONI SANIFICATE");
+            p.missionsCompleted = cleanMis;
+            const beforeTier = p.rankedTier;
+            const beforePts = p.rankedPoints;
+            const beforeDoneLen = Array.isArray(p.rankedDone) ? p.rankedDone.length : 0;
+            normalizeRankedProgress(p);
+            if (beforeTier !== undefined && p.rankedTier !== Number(beforeTier)) fixes.push("LEGA → " + p.rankedTier);
+            if (beforePts !== undefined && p.rankedPoints !== Number(beforePts)) fixes.push("PUNTI LEGA → " + p.rankedPoints);
+            if (Array.isArray(raw.progress.rankedDone) && p.rankedDone.length !== beforeDoneLen) fixes.push("LEGHE COMPLETATE ALLINEATE");
+            clean.progress = p;
+          }
+          if (raw.platinum !== undefined) {
+            clean.platinum = clampInt(raw.platinum, 0, 99999, 0, "PLATINO");
+          }
+          if (raw.daily && typeof raw.daily === "object") {
+            clean.daily = {
+              wins: clampInt(raw.daily.wins, 0, 99999, 0, "DAILY VINTE"),
+              lastPlayedAt: clampInt(raw.daily.lastPlayedAt, 0, Date.now() + 86400000, 0, "DAILY TIMESTAMP")
+            };
+          }
+          if (raw.achievements && typeof raw.achievements === "object") {
+            const rawUnl = Array.isArray(raw.achievements.unlocked) ? raw.achievements.unlocked : [];
+            const cleanUnl = Array.from(new Set(rawUnl.map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 60)));
+            if (cleanUnl.length !== rawUnl.length) fixes.push("OBIETTIVI SANIFICATI");
+            const cleanStats = {};
+            if (raw.achievements.stats && typeof raw.achievements.stats === "object") {
+              Object.keys(raw.achievements.stats).forEach((k) => {
+                cleanStats[k] = clampInt(raw.achievements.stats[k], 0, 999999, 0, "ACH_" + k.toUpperCase());
+              });
+            }
+            clean.achievements = {
+              unlocked: cleanUnl,
+              lastPlayDay: typeof raw.achievements.lastPlayDay === "string" ? raw.achievements.lastPlayDay : "",
+              stats: cleanStats
+            };
+          }
+          if (raw.stats && typeof raw.stats === "object") {
+            const cs = {};
+            [
+              "playSeconds", "wins", "losses", "currentWinStreak", "maxWinStreak",
+              "perfectWins", "swapsUsed", "swapsWon", "maxPotWon",
+              "bernardCounters", "shieldsActivated", "matchesCompleted", "totalTurnsCompleted"
+            ].forEach((k) => {
+              if (raw.stats[k] !== undefined) cs[k] = clampInt(raw.stats[k], 0, 999999999, 0, "STAT_" + k.toUpperCase());
+            });
+            if (cs.currentWinStreak !== undefined && cs.maxWinStreak !== undefined && cs.currentWinStreak > cs.maxWinStreak) {
+              cs.maxWinStreak = cs.currentWinStreak;
+              fixes.push("STRISCIA MAX ALLINEATA");
+            }
+            if (cs.swapsWon !== undefined && cs.swapsUsed !== undefined && cs.swapsWon > cs.swapsUsed) {
+              cs.swapsWon = cs.swapsUsed;
+              fixes.push("SCAMBI VINTI ≤ USATI");
+            }
+            if (raw.stats.cardPlays && typeof raw.stats.cardPlays === "object") {
+              cs.cardPlays = {};
+              Object.keys(raw.stats.cardPlays).forEach((k) => {
+                const nKey = Number(k);
+                const val = Number(raw.stats.cardPlays[k]);
+                if (Number.isInteger(nKey) && nKey >= 0 && nKey <= 12 && Number.isFinite(val) && val >= 0) {
+                  cs.cardPlays[String(nKey)] = Math.floor(val);
+                } else {
+                  fixes.push("CARTA STATS #" + k + " RIMOSSA");
+                }
+              });
+            }
+            clean.stats = cs;
+          }
+          if (raw.memSoloBest !== undefined) {
+            clean.memSoloBest = clampInt(raw.memSoloBest, 0, 9999, 0, "MEMORY RECORD");
+          }
+          if (raw.memAiLevel !== undefined) {
+            clean.memAiLevel = clampInt(raw.memAiLevel, 1, 4, 2, "MEMORY IA");
+          }
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, "0");
+          const mm = String(now.getMinutes()).padStart(2, "0");
+          lastImportAudit = { imported: true, fixes, time: hh + ":" + mm };
+          try { SAFE_LS.set(IMPORT_AUDIT_KEY, JSON.stringify(lastImportAudit)); } catch (e) {}
+          if (fixes.length > 0 && typeof LOGGER !== "undefined" && LOGGER.warn) {
+            LOGGER.warn("IMPORTA SANIFICATO (" + fixes.length + ")", fixes.join(" · "));
+          }
+          return { clean, fixes };
+        }
+        return { runFullCheck, sanitizeImportPayload, getLastImportAudit };
       })();
       function makeDefaultProgress() {
         return { ...DEFAULT_PROGRESS, defeated: [], missionsCompleted: [], rankedDone: [] };
@@ -7097,14 +7515,15 @@
         const pExclude = isNoPlayerBernardMatch() ? [12] : [];
         while (state.pHand.length < HAND_SIZE) {
           if (refillDeckIfNeeded(state.pDeck, state.pHand, pExclude)) {
+            state.pPlayed = [];
             state.pBernardPlayedInCycle = false;
           }
           if (state.pDeck.length === 0) break;
           state.pHand.push(state.pDeck.shift());
         }
         while (state.eHand.length < HAND_SIZE) {
-          if (state.eDeck.length === 0) {
-            refillDeckIfNeeded(state.eDeck, state.eHand, getEnemyExcludeVals());
+          if (refillDeckIfNeeded(state.eDeck, state.eHand, getEnemyExcludeVals())) {
+            state.ePlayed = [];
           }
           if (state.eDeck.length === 0) break;
           state.eHand.push(state.eDeck.shift());
@@ -7777,24 +8196,45 @@
             noPlayerBernard: false
           };
         }
-        function simulateOneMatch(sel1, sel2, matchIdx) {
+        function simulateOneMatch(sel1, sel2, matchIdx, mode = "standard") {
           const t1 = pickTier(sel1);
           const t2 = pickTier(sel2);
           const full = CARDS.map((c) => c.val);
+          const noP1Bernard = mode === "bernard" && (matchIdx % 2 === 0);
+          const pExclude = noP1Bernard ? [12] : [];
+          const pExpTotal = noP1Bernard ? 12 : 13;
+          let pDeckInit = shuffle(noP1Bernard ? full.filter((v) => v !== 12) : full);
+          let eDeckInit = shuffle(full);
+          if (mode === "bernard" && !noP1Bernard) {
+            pDeckInit = [12, ...pDeckInit.filter((v) => v !== 12)];
+            eDeckInit = [12, ...eDeckInit.filter((v) => v !== 12)];
+          } else if (mode === "shields") {
+            pDeckInit = [5, 6, ...pDeckInit.filter((v) => v !== 5 && v !== 6)];
+            eDeckInit = [5, 6, ...eDeckInit.filter((v) => v !== 5 && v !== 6)];
+          } else if (mode === "red") {
+            pDeckInit = [0, 1, 2, ...pDeckInit.filter((v) => v > 2)];
+            eDeckInit = [0, 1, 2, ...eDeckInit.filter((v) => v > 2)];
+          } else if (mode === "green") {
+            pDeckInit = [3, 4, 7, ...pDeckInit.filter((v) => v !== 3 && v !== 4 && v !== 7)];
+            eDeckInit = [0, 5, 10, ...eDeckInit.filter((v) => v !== 0 && v !== 5 && v !== 10)];
+          } else if (mode === "yellow") {
+            pDeckInit = [9, 10, ...pDeckInit.filter((v) => v !== 9 && v !== 10)];
+            eDeckInit = [9, 10, ...eDeckInit.filter((v) => v !== 9 && v !== 10)];
+          }
           const s = {
             challenger: { tier: t2, name: "IA2" },
-            noPlayerBernard: false,
+            noPlayerBernard: noP1Bernard,
             turn: 1,
             opener: Math.random() < 0.5 ? "player" : "ai",
-            pDeck: shuffle(full),
-            eDeck: shuffle(full),
+            pDeck: pDeckInit,
+            eDeck: eDeckInit,
             pHand: [],
             eHand: [],
             pCyclePlayed: [],
             eCyclePlayed: [],
             pScore: 0,
             eScore: 0,
-            pot: 1,
+            pot: mode === "swaps" ? 2 : 1,
             pSwaps: MAX_SWAPS,
             eSwaps: MAX_SWAPS,
             pBernardPlayedInCycle: false,
@@ -7806,16 +8246,17 @@
           s.pHand = s.pDeck.splice(0, HAND_SIZE);
           s.eHand = s.eDeck.splice(0, HAND_SIZE);
           let swapsUsed = 0;
+          let maxPot = s.pot;
           const MAX_TURNS = 80;
           while (s.pScore < WIN_CRYSTALS && s.eScore < WIN_CRYSTALS) {
             if (s.turn > MAX_TURNS) {
-              return { ok: false, turns: s.turn, swaps: swapsUsed, winner: "timeout", err: "P" + matchIdx + ": LOOP INFINITO (>" + MAX_TURNS + " TURNI)" };
+              return { ok: false, turns: s.turn, swaps: swapsUsed, maxPot, winner: "timeout", err: "P" + matchIdx + ": LOOP INFINITO (>" + MAX_TURNS + " TURNI)" };
             }
             s.pTableVal = null;
             s.eTableVal = null;
             s.lastBernardBy = null;
             while (s.pHand.length < HAND_SIZE) {
-              if (refillDeckIfNeeded(s.pDeck, s.pHand, [])) {
+              if (refillDeckIfNeeded(s.pDeck, s.pHand, pExclude)) {
                 s.pCyclePlayed = [];
                 s.pBernardPlayedInCycle = false;
               }
@@ -7830,14 +8271,14 @@
               if (s.eDeck.length === 0) break;
               s.eHand.push(s.eDeck.shift());
             }
-            // Invariante pre-turno: 13 carte uniche per giocatore
+            // Invariante pre-turno: carte uniche per giocatore
             const pPre = [...s.pHand, ...s.pDeck, ...s.pCyclePlayed];
             const ePre = [...s.eHand, ...s.eDeck, ...s.eCyclePlayed];
-            if (pPre.length !== 13 || new Set(pPre).size !== 13) {
-              return { ok: false, turns: s.turn, swaps: swapsUsed, winner: "err", err: "P" + matchIdx + " T" + s.turn + ": CARTE IA1 CORROTTE (" + pPre.length + ")" };
+            if (pPre.length !== pExpTotal || new Set(pPre).size !== pExpTotal || (noP1Bernard && pPre.includes(12))) {
+              return { ok: false, turns: s.turn, swaps: swapsUsed, maxPot, winner: "err", err: "P" + matchIdx + " T" + s.turn + ": CARTE IA1 CORROTTE (" + pPre.length + "/" + pExpTotal + ")" };
             }
             if (ePre.length !== 13 || new Set(ePre).size !== 13) {
-              return { ok: false, turns: s.turn, swaps: swapsUsed, winner: "err", err: "P" + matchIdx + " T" + s.turn + ": CARTE IA2 CORROTTE (" + ePre.length + ")" };
+              return { ok: false, turns: s.turn, swaps: swapsUsed, maxPot, winner: "err", err: "P" + matchIdx + " T" + s.turn + ": CARTE IA2 CORROTTE (" + ePre.length + ")" };
             }
             if (s.opener === "ai") {
               // Step 1: IA2 apre
@@ -7916,18 +8357,19 @@
             s.pScore = Math.min(WIN_CRYSTALS, s.pScore + out.pGain);
             s.eScore = Math.min(WIN_CRYSTALS, s.eScore + out.eGain);
             s.pot = out.nextPot;
+            if (s.pot > maxPot) maxPot = s.pot;
             if (s.pScore < 0 || s.eScore < 0 || s.pScore > WIN_CRYSTALS || s.eScore > WIN_CRYSTALS || s.pot < 1) {
-              return { ok: false, turns: s.turn, swaps: swapsUsed, winner: "err", err: "P" + matchIdx + " T" + s.turn + ": STATO IMPOSSIBILE (" + s.pScore + "-" + s.eScore + " POT:" + s.pot + ")" };
+              return { ok: false, turns: s.turn, swaps: swapsUsed, maxPot, winner: "err", err: "P" + matchIdx + " T" + s.turn + ": STATO IMPOSSIBILE (" + s.pScore + "-" + s.eScore + " POT:" + s.pot + ")" };
             }
             if (s.pScore >= WIN_CRYSTALS || s.eScore >= WIN_CRYSTALS) {
-              return { ok: true, turns: s.turn, swaps: swapsUsed, winner: s.pScore > s.eScore ? "p1" : "p2" };
+              return { ok: true, turns: s.turn, swaps: swapsUsed, maxPot, winner: s.pScore > s.eScore ? "p1" : "p2" };
             }
             s.turn++;
             s.opener = s.opener === "ai" ? "player" : "ai";
           }
-          return { ok: true, turns: s.turn, swaps: swapsUsed, winner: s.pScore > s.eScore ? "p1" : "p2" };
+          return { ok: true, turns: s.turn, swaps: swapsUsed, maxPot, winner: s.pScore > s.eScore ? "p1" : "p2" };
         }
-        function runBatch(totalMatches, sel1, sel2, onProgress, onDone) {
+        function runBatch(totalMatches, sel1, sel2, onProgress, onDone, mode = "standard") {
           if (running) return;
           running = true;
           const t0 = performance.now ? performance.now() : Date.now();
@@ -7936,15 +8378,17 @@
           let win2 = 0;
           let totalTurns = 0;
           let totalSwaps = 0;
+          let maxPot = 1;
           const errors = [];
           const CHUNK = 25;
           function step() {
             const end = Math.min(totalMatches, done + CHUNK);
             try {
               for (let i = done; i < end; i++) {
-                const res = simulateOneMatch(sel1, sel2, i + 1);
+                const res = simulateOneMatch(sel1, sel2, i + 1, mode);
                 totalTurns += res.turns;
                 totalSwaps += res.swaps;
+                if (res.maxPot && res.maxPot > maxPot) maxPot = res.maxPot;
                 if (!res.ok) {
                   errors.push(res.err);
                 } else if (res.winner === "p1") {
@@ -7958,7 +8402,7 @@
               LOGGER.error("SIMULA CRASH", ex && ex.message ? ex.message : String(ex));
               running = false;
               const dt = Math.max(1, Math.round((performance.now ? performance.now() : Date.now()) - t0));
-              onDone({ total: done, win1, win2, totalTurns, totalSwaps, errors, ms: dt });
+              onDone({ total: done, win1, win2, totalTurns, totalSwaps, maxPot, errors, ms: dt });
               return;
             }
             done = end;
@@ -7968,7 +8412,7 @@
             } else {
               running = false;
               const dt = Math.max(1, Math.round((performance.now ? performance.now() : Date.now()) - t0));
-              onDone({ total: totalMatches, win1, win2, totalTurns, totalSwaps, errors, ms: dt });
+              onDone({ total: totalMatches, win1, win2, totalTurns, totalSwaps, maxPot, errors, ms: dt });
             }
           }
           setTimeout(step, 0);
@@ -8147,9 +8591,34 @@
             .filter((k) => k.startsWith("gal_"))
             .sort();
         }
+        function getAuditStats() {
+          const merged = { ...(EMBEDDED_ASSETS.images || {}), ...customDataUrls };
+          const coreIds = ["cover", "victory", "victory5", "stars4", "saga", "info", ...CARDS.map((c) => c.id)];
+          let coreSaved = 0;
+          let invalidCount = 0;
+          let totalBytes = 0;
+          coreIds.forEach((id) => {
+            if (Object.prototype.hasOwnProperty.call(merged, id)) coreSaved++;
+          });
+          Object.keys(merged).forEach((k) => {
+            const val = merged[k];
+            if (typeof val !== "string" || !val.startsWith("data:image/")) {
+              invalidCount++;
+            } else {
+              totalBytes += val.length;
+            }
+          });
+          return {
+            coreSaved,
+            coreTotal: coreIds.length,
+            galleryCount: getGalleryIds().length,
+            invalidCount,
+            approxMb: Number((totalBytes / (1024 * 1024)).toFixed(2))
+          };
+        }
         return {
           loadAllFromDB, getUrl, hasCustom, setCustom, removeCustom, clearAll,
-          exportSelfContainedHtml, setSingleTarget, popSingleTarget, getGalleryIds
+          exportSelfContainedHtml, setSingleTarget, popSingleTarget, getGalleryIds, getAuditStats
         };
       })();
       // Encoder QR Code 100% offline (Byte Mode, ECC Level L, Versioni 1-10)
@@ -8500,13 +8969,25 @@
         simAi2Select: document.getElementById("simAi2Select"),
         simRun100Btn: document.getElementById("simRun100Btn"),
         simRun500Btn: document.getElementById("simRun500Btn"),
+        simRun1000Btn: document.getElementById("simRun1000Btn"),
+        simTier1v1Btn: document.getElementById("simTier1v1Btn"),
+        simTier4v4Btn: document.getElementById("simTier4v4Btn"),
+        simTier4v1Btn: document.getElementById("simTier4v1Btn"),
+        simEdgeBernardBtn: document.getElementById("simEdgeBernardBtn"),
+        simEdgeShieldBtn: document.getElementById("simEdgeShieldBtn"),
+        simEdgeSwapBtn: document.getElementById("simEdgeSwapBtn"),
+        simColorRedBtn: document.getElementById("simColorRedBtn"),
+        simColorGreenBtn: document.getElementById("simColorGreenBtn"),
+        simColorYellowBtn: document.getElementById("simColorYellowBtn"),
         simBanner: document.getElementById("simBanner"),
         simBannerMain: document.getElementById("simBannerMain"),
         simBannerSub: document.getElementById("simBannerSub"),
         simStatsGrid: document.getElementById("simStatsGrid"),
         simWin1Val: document.getElementById("simWin1Val"),
         simWin2Val: document.getElementById("simWin2Val"),
+        simTurnsVal: document.getElementById("simTurnsVal"),
         simSwapsVal: document.getElementById("simSwapsVal"),
+        simMaxPotVal: document.getElementById("simMaxPotVal"),
         simTimeVal: document.getElementById("simTimeVal"),
         simErrList: document.getElementById("simErrList"),
         checkModal: document.getElementById("checkModal"),
@@ -8560,7 +9041,6 @@
         stars4BottomBackBtn: document.getElementById("stars4BottomBackBtn"),
         victoryCoverImg: document.getElementById("victoryCoverImg"),
         victoryCoverFallback: document.getElementById("victoryCoverFallback"),
-        victoryNewClimbBtn: document.getElementById("victoryNewClimbBtn"),
         victoryLadderBtn: document.getElementById("victoryLadderBtn"),
         victoryHomeBtn: document.getElementById("victoryHomeBtn"),
         victory5CoverImg: document.getElementById("victory5CoverImg"),
@@ -10481,15 +10961,24 @@
         showScreen(DOM.homeScreen);
         UI.renderHomeMeta();
       });
-      function runSimTest(count) {
+      const SIM_ALL_BTNS = () => [
+        DOM.simRun100Btn, DOM.simRun500Btn, DOM.simRun1000Btn,
+        DOM.simTier1v1Btn, DOM.simTier4v4Btn, DOM.simTier4v1Btn,
+        DOM.simEdgeBernardBtn, DOM.simEdgeShieldBtn, DOM.simEdgeSwapBtn,
+        DOM.simColorRedBtn, DOM.simColorGreenBtn, DOM.simColorYellowBtn
+      ];
+      function runSimTest(count, opts = {}) {
         if (SIMULATOR.isRunning()) return;
         AUDIO.click();
-        const sel1 = DOM.simAi1Select ? DOM.simAi1Select.value : "2";
-        const sel2 = DOM.simAi2Select ? DOM.simAi2Select.value : "4";
-        if (DOM.simRun100Btn) DOM.simRun100Btn.disabled = true;
-        if (DOM.simRun500Btn) DOM.simRun500Btn.disabled = true;
+        const sel1 = opts.sel1 !== undefined ? opts.sel1 : (DOM.simAi1Select ? DOM.simAi1Select.value : "2");
+        const sel2 = opts.sel2 !== undefined ? opts.sel2 : (DOM.simAi2Select ? DOM.simAi2Select.value : "4");
+        const mode = opts.mode || "standard";
+        const label = opts.label || ("IA " + sel1.toUpperCase() + " VS IA " + sel2.toUpperCase());
+        if (opts.sel1 !== undefined && DOM.simAi1Select) DOM.simAi1Select.value = opts.sel1;
+        if (opts.sel2 !== undefined && DOM.simAi2Select) DOM.simAi2Select.value = opts.sel2;
+        SIM_ALL_BTNS().forEach((b) => { if (b) b.disabled = true; });
         if (DOM.simBanner) DOM.simBanner.className = "sim-banner";
-        if (DOM.simBannerMain) DOM.simBannerMain.textContent = "SIMULAZIONE IN CORSO... 0/" + count;
+        if (DOM.simBannerMain) DOM.simBannerMain.textContent = label + " · 0/" + count;
         if (DOM.simBannerSub) DOM.simBannerSub.textContent = "CONTROLLO INVARIANTI E TABELLA DI VERITÀ IN ESECUZIONE...";
         if (DOM.simErrList) { DOM.simErrList.innerHTML = ""; DOM.simErrList.style.display = "none"; }
         SIMULATOR.runBatch(
@@ -10497,16 +10986,15 @@
           sel1,
           sel2,
           (done, tot) => {
-            if (DOM.simBannerMain) DOM.simBannerMain.textContent = "SIMULAZIONE IN CORSO... " + done + "/" + tot;
+            if (DOM.simBannerMain) DOM.simBannerMain.textContent = label + " · " + done + "/" + tot;
           },
           (res) => {
-            if (DOM.simRun100Btn) DOM.simRun100Btn.disabled = false;
-            if (DOM.simRun500Btn) DOM.simRun500Btn.disabled = false;
+            SIM_ALL_BTNS().forEach((b) => { if (b) b.disabled = false; });
             const avgTurns = res.total > 0 ? (res.totalTurns / res.total).toFixed(1) : "0.0";
             const errCnt = res.errors.length;
             if (DOM.simBanner) DOM.simBanner.className = "sim-banner " + (errCnt === 0 ? "ok" : "err");
             if (DOM.simBannerMain) {
-              DOM.simBannerMain.textContent = res.total + " PARTITE TESTATE · " + errCnt + (errCnt === 1 ? " ERRORE" : " ERRORI") + " · MEDIA TURNO: " + avgTurns + " MOSSE";
+              DOM.simBannerMain.textContent = label + " · " + res.total + " PARTITE · " + errCnt + (errCnt === 1 ? " ERRORE" : " ERRORI");
             }
             const pct1 = res.total > 0 ? Math.round((res.win1 / res.total) * 100) : 0;
             const pct2 = res.total > 0 ? Math.round((res.win2 / res.total) * 100) : 0;
@@ -10518,7 +11006,9 @@
             if (DOM.simStatsGrid) DOM.simStatsGrid.style.display = "grid";
             if (DOM.simWin1Val) DOM.simWin1Val.textContent = res.win1 + " (" + pct1 + "%)";
             if (DOM.simWin2Val) DOM.simWin2Val.textContent = res.win2 + " (" + pct2 + "%)";
+            if (DOM.simTurnsVal) DOM.simTurnsVal.textContent = res.totalTurns + " (" + avgTurns + ")";
             if (DOM.simSwapsVal) DOM.simSwapsVal.textContent = String(res.totalSwaps);
+            if (DOM.simMaxPotVal) DOM.simMaxPotVal.textContent = (res.maxPot || 1) + " PT";
             if (DOM.simTimeVal) DOM.simTimeVal.textContent = res.ms + " MS";
             if (DOM.simErrList) {
               DOM.simErrList.innerHTML = "";
@@ -10536,7 +11026,8 @@
                 AUDIO.winChime();
               }
             }
-          }
+          },
+          mode
         );
       }
       on(DOM.statsSimBtn, "click", () => {
@@ -10545,6 +11036,16 @@
       });
       on(DOM.simRun100Btn, "click", () => runSimTest(100));
       on(DOM.simRun500Btn, "click", () => runSimTest(500));
+      on(DOM.simRun1000Btn, "click", () => runSimTest(1000));
+      on(DOM.simTier1v1Btn, "click", () => runSimTest(200, { sel1: "1", sel2: "1", label: "NOVIZI (IA 1 VS IA 1)" }));
+      on(DOM.simTier4v4Btn, "click", () => runSimTest(200, { sel1: "4", sel2: "4", label: "VERTICE (IA 4 VS IA 4)" }));
+      on(DOM.simTier4v1Btn, "click", () => runSimTest(200, { sel1: "4", sel2: "1", label: "ASIMMETRIA (IA 4 VS IA 1)" }));
+      on(DOM.simEdgeBernardBtn, "click", () => runSimTest(200, { sel1: "4", sel2: "4", mode: "bernard", label: "TEST REGOLA BERNARD" }));
+      on(DOM.simEdgeShieldBtn, "click", () => runSimTest(200, { sel1: "3", sel2: "3", mode: "shields", label: "TEST SCUDI AZZURRI" }));
+      on(DOM.simEdgeSwapBtn, "click", () => runSimTest(200, { sel1: "4", sel2: "4", mode: "swaps", label: "TEST SCAMBI AL LIMITE" }));
+      on(DOM.simColorRedBtn, "click", () => runSimTest(200, { sel1: "3", sel2: "3", mode: "red", label: "TEST ROSSO RIBALTA" }));
+      on(DOM.simColorGreenBtn, "click", () => runSimTest(200, { sel1: "4", sel2: "4", mode: "green", label: "TEST VERDE SPEGNE" }));
+      on(DOM.simColorYellowBtn, "click", () => runSimTest(200, { sel1: "3", sel2: "3", mode: "yellow", label: "TEST GIALLO BONUS" }));
       on(DOM.statsCheckBtn, "click", () => {
         AUDIO.click();
         const { overallOk } = CHECK_AUDIT.runFullCheck();
@@ -10660,26 +11161,24 @@
             if (!parsed || typeof parsed !== "object" || (parsed.app !== "LUMEN'AR" && !parsed.progress && !parsed.achievements && !parsed.stats)) {
               throw new Error("invalid");
             }
-            if (parsed.progress && typeof parsed.progress === "object") {
-              progress = { ...makeDefaultProgress(), ...parsed.progress };
-              if (!Array.isArray(progress.defeated)) progress.defeated = [];
-              if (!Array.isArray(progress.missionsCompleted)) progress.missionsCompleted = [];
-              normalizeRankedProgress(progress);
+            const { clean, fixes } = CHECK_AUDIT.sanitizeImportPayload(parsed);
+            if (clean.progress) {
+              progress = clean.progress;
               state.challenger = getChallenger(progress.currentRank);
               saveProgress();
             }
-            if (parsed.platinum !== undefined) PLATINUM.set(parsed.platinum);
-            if (parsed.daily && typeof parsed.daily === "object") DAILY.importData(parsed.daily);
-            if (parsed.achievements && typeof parsed.achievements === "object") ACHIEVEMENTS.importData(parsed.achievements);
-            if (parsed.stats && typeof parsed.stats === "object") STATS.importData(parsed.stats);
-            if (parsed.memSoloBest !== undefined) MEMORY.setSoloBest(parsed.memSoloBest);
-            if (parsed.memAiLevel !== undefined) MEMORY.setAiLevel(parsed.memAiLevel);
+            if (clean.platinum !== undefined) PLATINUM.set(clean.platinum);
+            if (clean.daily) DAILY.importData(clean.daily);
+            if (clean.achievements) ACHIEVEMENTS.importData(clean.achievements);
+            if (clean.stats) STATS.importData(clean.stats);
+            if (clean.memSoloBest !== undefined) MEMORY.setSoloBest(clean.memSoloBest);
+            if (clean.memAiLevel !== undefined) MEMORY.setAiLevel(clean.memAiLevel);
             ACHIEVEMENTS.evaluateAll();
             MUSIC.syncUnlockState();
             UI.renderAll();
             UI.renderStatsScreen();
             AUDIO.winChime();
-            flashStatsIoBtn(DOM.statsImportBtn, "IMPORTA", "OK ✓", false);
+            flashStatsIoBtn(DOM.statsImportBtn, "IMPORTA", fixes.length > 0 ? "FIX ✓" : "OK ✓", false);
           } catch (err) {
             AUDIO.lossTone();
             flashStatsIoBtn(DOM.statsImportBtn, "IMPORTA", "NON VALIDO", true);
@@ -10737,7 +11236,6 @@
           DOM.statusLine.textContent = "SALVATAGGIO MANUALE COMPLETATO ✓";
         }
       });
-      on(DOM.victoryNewClimbBtn, "click", () => { AUDIO.click(); startNewClimb(); });
       on(DOM.victoryHomeBtn, "click", () => { AUDIO.click(); showScreen(DOM.homeScreen); });
       on(DOM.victoryLadderBtn, "click", () => { AUDIO.click(); UI.openLadderModal(); });
       on(DOM.victory5HomeBtn, "click", () => { AUDIO.click(); showScreen(DOM.homeScreen); });
