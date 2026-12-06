@@ -4496,11 +4496,11 @@
               if (!AC) return null;
               ctx = new AC();
               compressor = ctx.createDynamicsCompressor();
-              compressor.threshold.setValueAtTime(-16, ctx.currentTime);
+              compressor.threshold.setValueAtTime(-14, ctx.currentTime);
               compressor.knee.setValueAtTime(18, ctx.currentTime);
-              compressor.ratio.setValueAtTime(4, ctx.currentTime);
+              compressor.ratio.setValueAtTime(3.5, ctx.currentTime);
               compressor.attack.setValueAtTime(0.005, ctx.currentTime);
-              compressor.release.setValueAtTime(0.18, ctx.currentTime);
+              compressor.release.setValueAtTime(0.22, ctx.currentTime);
               masterGain = ctx.createGain();
               masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
               analyser = ctx.createAnalyser();
@@ -4533,7 +4533,7 @@
         }
         function getTargetMasterGain() {
           if (!isPlaying || cfg.muted || !AUDIO.isEnabled() || cfg.volume <= 0) return 0.0001;
-          return Math.max(0.0001, 0.68 * (cfg.volume / 100));
+          return Math.max(0.0001, 0.85 * (cfg.volume / 100));
         }
         function updateMasterGain(timeConstant = 0.05) {
           if (!ctx || !masterGain) return;
@@ -4912,12 +4912,12 @@
               const sec = sections[secIdx];
               setPhrase(sec.phrase);
               if (sub === 0) {
-                playCleanSectionPad(c, bus, sec.pad, sectionDurSec, 700, 0.19, 0.35);
+                playCleanSectionPad(c, bus, sec.pad, sectionDurSec, 700, 0.26, 0.35);
                 playToneNote(c, bus, sec.sub, sectionDurSec - 0.15, "sine", 0.17, 220, 0, 0.25);
               }
               if (sub % 2 === 0) {
                 const note = sec.harp[sub / 2];
-                playEtherealHarp(c, bus, note, 0.155);
+                playEtherealHarp(c, bus, note, 0.185);
               }
               step++;
             };
@@ -4947,8 +4947,8 @@
               if (sub === 0 || sub === 8) playKick(c, bus, 0.24, 105, 40, 0.24);
               if (sub === 12) playSnare(c, bus, 0.055);
               if (sub % 4 === 2) playHat(c, bus, 0.025, 0.03, 6600);
-              if (bass64[s] > 0) playAbissoBass(c, bus, bass64[s], 0.95, 300, 0.16);
-              if (arp64[s] > 0) playAbissoArp(c, bus, arp64[s], 0.62, 950, 0.125);
+              if (bass64[s] > 0) playAbissoBass(c, bus, bass64[s], 0.95, 380, 0.19);
+              if (arp64[s] > 0) playAbissoArp(c, bus, arp64[s], 0.62, 1050, 0.15);
               step++;
             };
             tick();
@@ -5082,7 +5082,7 @@
                   c,
                   bus,
                   mel[s] * transpose,
-                  isV1 ? 0.175 : (isV2 ? 0.195 : 0.21),
+                  isV1 ? 0.195 : 0.21,
                   isV1 ? 0.45 : (isV2 ? 0.48 : 0.36)
                 );
               }
